@@ -221,6 +221,7 @@ modules:
         - evolution-ews-core               # Microsoft Exchange support; not used
         - exiv2                            # Image metadata tool; it can live in a distrobox, Nautilus only needs exiv2-libs
         - fuzzel                           # App launcher recommended by niri; Noctalia replaces it
+        - gnome-extensions-app           # Recommended by Blur my Shell and Just Perfection; the Flathub version is used instead
         - gnome-remote-desktop             # Remote access to this machine; not wanted
         - gnome-tour                       # GNOME welcome tour
         - google-noto-sans-mono-cjk-vf-fonts # Monospaced CJK; google-noto-sans-cjk-vf-fonts covers what I read
