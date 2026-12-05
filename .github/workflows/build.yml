@@ -60,6 +60,7 @@ jobs:
       # the build is fully handled by the reusable github action
       # Pinned to a commit hash: unlike a version tag, a hash cannot be moved to other code.
       # This action receives the signing key. Dependabot proposes new versions as pull requests.
+      # You can check the hash here: https://github.com/blue-build/github-action/commit/%INSERT_HASH_HERE%
       - name: Build Custom Image
         uses: blue-build/github-action@fb86c457fd3d0e13d5e9c1875c6305cf28b09234 # v1.14.0
         with:
