@@ -29,11 +29,10 @@ cosign-version: none      # Container signing via cosign
 nushell-version: none     # BlueBuild scripting during the build process
 blue-build-tag: none      # BlueBuild won't append its tags to this image
 
-# Every module runs as root while the image is built, and the result gets my signature. So each
-# module is fixed to one exact build with 'source:' (unlike a tag, a digest can't be moved to other
-# code). 'dnf' and 'script' are used several times: the first entry holds the digest (&), the others
-# refer to it (*). To update: change the digest on a branch, merge once Test Build is green.
-# ~/.scripts/bluebuild_modules_check.sh shows which modules have a newer version.
+# Every module runs as root while the image is built, and the result gets my signature.
+# So each module is fixed to one exact build with 'source:' (unlike a tag, a digest can't be moved to other code). 
+# Both 'dnf' and 'script' are used several times: the first entry holds the digest (→ &), and the others refer to it (→ *).
+# See if newer versions are available with '~/.scripts/bluebuild_modules_check.sh'.
 
 modules:
   - type: dnf
@@ -83,7 +82,7 @@ modules:
         #################################
 
         - alsa-sof-firmware                # Sound Open Firmware. Crucial for modern Intel/AMD audio DSPs
-        - hplip                           # HP Linux Imaging and Printing suite. Needed for the LaserJet 4000TN – hpcups renders on the PC and sends PCL;
+        - hplip                            # HP Linux Imaging and Printing suite. Needed for the LaserJet 4000TN – hpcups renders on the PC and sends PCL;
                                            # the printer's 1997 PostScript interpreter fails on PDFs with images no matter the converter (pdftops, gs, pdftocairo all tested 2026-09-14).
         - lshw                             # Detailed hardware lister utility
         - mt7xxx-firmware                  # Wi-Fi and Bluetooth firmware for the laptop's MediaTek MT7921 (was only a weak dependency)
@@ -112,8 +111,9 @@ modules:
         - flatpak                          # Linux application sandboxing and distribution framework
         - fzf                              # Command-line fuzzy finder for fast terminal searches
         - git                              # Distributed version control system
+        - gocryptfs                        # Encrypted folder (vault)
         - libnotify                        # notify-send, for the message from the kill switch launcher
-        - lynis                           # Security auditing tool for Unix-like systems
+        - lynis                            # Security auditing tool for Unix-like systems
         - mbuffer                          # progress display for btrbk --progress
         - micro                            # Modern and intuitive terminal-based text editor
         - openssl                          # Toolkit for TLS/SSL cryptographic protocols
@@ -194,7 +194,7 @@ modules:
         ####################
 
         # Not installed while I test DeaDBeeF as a Flatpak (io.sourceforge.deadbeef from FlatPark).
-        # The native version needs both again.
+        # The native version would need both again:
         # - gtk3                # DeaDBeeF is built on the GTK3 toolkit
         # - libdbusmenu         # For DeaDBeeF's tray-icon plugin
 
@@ -202,14 +202,15 @@ modules:
         ##  User Applications  ##
         #########################
 
-        # None. Apps come from Flathub, installed per user; command-line tools from Homebrew (see the README).
+        # None. Apps come from Flathub and are installed per user. Some command-line tools come from Homebrew (see README.md).
 
       ##################################
       ##  Excluded weak dependencies  ##
       ##################################
 
-      # dnf also installs packages that other packages merely recommend ("weak dependencies").
-      # These are kept out on purpose. If one of them ever becomes a hard dependency, the build fails and tells you.
+      # With 'dnf', weak dependecies are also installed.
+      # The following packages are kept out on purpose.
+      # If one of them ever becomes a hard dependency, the build will fail – on purpose.
 
       exclude:
         - alacritty                        # niri's default terminal; not used here
