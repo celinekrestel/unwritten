@@ -62,7 +62,7 @@ jobs:
       # This action receives the signing key. Dependabot proposes new versions as pull requests.
       # You can check the hash here: https://github.com/blue-build/github-action/commit/%INSERT_HASH_HERE%
       - name: Build Custom Image
-        uses: blue-build/github-action@fb86c457fd3d0e13d5e9c1875c6305cf28b09234 # v1.14.0
+        uses: blue-build/github-action@cd59e39f9f0d64b4db00d337e097e26cf2fa3e2f # v1.14.1
         with:
           recipe: ${{ matrix.recipe }}
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
@@ -91,7 +91,7 @@ jobs:
           - recipe.yml
     steps:
       - name: Test Build
-        uses: blue-build/github-action@fb86c457fd3d0e13d5e9c1875c6305cf28b09234 # v1.14.0
+        uses: blue-build/github-action@cd59e39f9f0d64b4db00d337e097e26cf2fa3e2f # v1.14.1
         with:
           recipe: ${{ matrix.recipe }}
           cosign_private_key: ""
